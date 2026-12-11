@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Extension Icons</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .icon-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .icon-item {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+        canvas {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background: white;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .download-btn {
+            background: #2196F3;
+        }
+        .download-btn:hover {
+            background: #1976D2;
+        }
+        .info {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ Generate Extension Icons</h1>
+        
+        <div class="info">
+            <strong>⚠️ Instructions:</strong>
+            <ol>
+                <li>Click "Generate Icons" below</li>
+                <li>Click "Download All Icons" to save them</li>
+                <li>Place the PNG files in your extension folder</li>
+                <li>These files should be: icon16.png, icon48.png, icon128.png</li>
+            </ol>
+        </div>
+
+        <div id="iconGrid" class="icon-grid"></div>
+
+        <div>
+            <button onclick="generateIcons()">🔄 Generate Icons</button>
+            <button class="download-btn" onclick="downloadAllIcons()">📥 Download All Icons</button>
+        </div>
+
+        <div id="status" class="info success" style="display:none;">
+            ✅ Icons generated successfully! Download them and place in your extension folder.
+        </div>
+    </div>
+
+    <script>
+        function createShieldIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Background - gradient circle
+            const gradient = ctx.createRadialGradient(
+                size * 0.3, size * 0.3, 0,
+                size * 0.5, size * 0.5, size * 0.7
+            );
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Shield shape
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            const m = size * 0.15;
+            const cx = size/2;
+            const cy = size/2;
+            
+            ctx.moveTo(cx, m);
+            ctx.lineTo(size - m, m + size * 0.15);
+            ctx.lineTo(size - m, cy + size * 0.05);
+            ctx.quadraticCurveTo(cx + size * 0.25, cy + size * 0.3, cx, size - m);
+            ctx.quadraticCurveTo(cx - size * 0.25, cy + size * 0.3, m, cy + size * 0.05);
+            ctx.lineTo(m, m + size * 0.15);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Check mark
+            ctx.strokeStyle = '#764ba2';
+            ctx.lineWidth = size * 0.07;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            const checkSize = size * 0.2;
+            ctx.beginPath();
+            ctx.moveTo(cx - checkSize, cy);
+            ctx.lineTo(cx - checkSize * 0.3, cy + checkSize * 0.7);
+            ctx.lineTo(cx + checkSize * 0.8, cy - checkSize * 0.5);
+            ctx.stroke();
+            
+            return canvas;
+        }
+
+        function generateIcons() {
+            const grid = document.getElementById('iconGrid');
+            grid.innerHTML = '';
+            
+            const sizes = [16, 48, 128];
+            const iconCanvases = [];
+            
+            sizes.forEach(size => {
+                const canvas = createShieldIcon(size);
+                iconCanvases.push({ size, canvas });
+                
+                const div = document.createElement('div');
+                div.className = 'icon-item';
+                
+                const title = document.createElement('div');
+                title.textContent = `${size}x${size}`;
+                title.style.fontWeight = 'bold';
+                title.style.marginBottom = '10px';
+                
+                const img = document.createElement('img');
+                img.src = canvas.toDataURL('image/png');
+                img.style.width = Math.min(size * 2, 128) + 'px';
+                img.style.height = Math.min(size * 2, 128) + 'px';
+                img.style.imageRendering = 'pixelated';
+                
+                const filename = document.createElement('div');
+                filename.textContent = `icon${size}.png`;
+                filename.style.fontSize = '12px';
+                filename.style.color = '#666';
+                filename.style.marginTop = '10px';
+                filename.style.fontWeight = 'bold';
+                
+                div.appendChild(title);
+                div.appendChild(img);
+                div.appendChild(filename);
+                grid.appendChild(div);
+            });
+            
+            // Store for download
+            window._iconCanvases = iconCanvases;
+            document.getElementById('status').style.display = 'block';
+        }
+
+        function downloadAllIcons() {
+            if (!window._iconCanvases || window._iconCanvases.length === 0) {
+                alert('Please generate icons first!');
+                return;
+            }
+            
+            window._iconCanvases.forEach(({ size, canvas }) => {
+                const link = document.createElement('a');
+                link.download = `icon${size}.png`;
+                link.href = canvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+            
+            setTimeout(() => {
+                alert('✅ All icons downloaded!\n\nPlace these files in your extension folder:\n- icon16.png\n- icon48.png\n- icon128.png');
+            }, 500);
+        }
+
+        // Auto-generate on load
+        window.onload = generateIcons;
+    </script>
+</body>
+</html>

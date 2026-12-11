@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ Security Shield</h1>
+      <div class="status-indicator">
+        <span id="statusDot" class="active"></span>
+        <span id="statusText">Active</span>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-value" id="threatsBlocked">0</span>
+        <span class="stat-label">Threats Blocked</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="requestsBlocked">0</span>
+        <span class="stat-label">Requests Blocked</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="activeSites">0</span>
+        <span class="stat-label">Protected Sites</span>
+      </div>
+    </div>
+
+    <div class="protection-list">
+      <h3>Active Protections</h3>
+      <div class="protection-item">
+        <span class="protection-name">Clipboard Exfiltration</span>
+        <span class="protection-status active">✓</span>
+      </div>
+      <div class="protection-item">
+        <span class="protection-name">Screenshot Exfiltration</span>
+        <span class="protection-status active">✓</span>
+      </div>
+      <div class="protection-item">
+        <span class="protection-name">Multi-Host Burst</span>
+        <span class="protection-status active">✓</span>
+      </div>
+      <div class="protection-item">
+        <span class="protection-name">Rapid Request Flood</span>
+        <span class="protection-status active">✓</span>
+      </div>
+      <div class="protection-item">
+        <span class="protection-name">Auto-Download Attack</span>
+        <span class="protection-status active">✓</span>
+      </div>
+      <div class="protection-item">
+        <span class="protection-name">Hidden Data Exfiltration</span>
+        <span class="protection-status active">✓</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="toggleProtection" class="btn-primary">Disable Protection</button>
+      <button id="viewLogs" class="btn-secondary">View Security Logs</button>
+    </div>
+
+    <div class="logs" id="logsContainer" style="display: none;">
+      <div class="logs-header">
+        <h3>Recent Security Activity</h3>
+        <button id="clearLogsBtn" class="btn-xs">Clear</button>
+      </div>
+      <div id="logsList"></div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
